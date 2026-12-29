@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "derivation": "IEEE CRC-32 of ASCII MDFFT_V1:<constructor> masked with 0x7fffffff; explicit tags; provisional",
+  "messages": [
+    {
+      "name": "mdfft_register_attribute",
+      "tag": "0x5190988e",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_register_configuration",
+      "tag": "0x4d28eaaa",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_submit_feedback",
+      "tag": "0x33430a39",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_verify_feedback",
+      "tag": "0x37716a0d",
+      "target": "verifier"
+    },
+    {
+      "name": "mdfft_verification_result",
+      "tag": "0x0dd6d0b8",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_retry_feedback",
+      "tag": "0x77f9b5d0",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_expire_feedback",
+      "tag": "0x70c7b068",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_wallet_debit",
+      "tag": "0x3ea055bc",
+      "target": "owner wallet"
+    },
+    {
+      "name": "mdfft_retry_debit",
+      "tag": "0x613896d7",
+      "target": "owner wallet"
+    },
+    {
+      "name": "mdfft_commit_debit",
+      "tag": "0x4cdec20b",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_debit_result",
+      "tag": "0x4b3446b6",
+      "target": "owner wallet"
+    },
+    {
+      "name": "mdfft_vault_credit",
+      "tag": "0x1b803664",
+      "target": "vault"
+    },
+    {
+      "name": "mdfft_vault_ack",
+      "tag": "0x7fb6857d",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_retry_funding",
+      "tag": "0x094932f1",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_resolve_stake",
+      "tag": "0x3090afd9",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_expire_stake",
+      "tag": "0x2b4fd0b1",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_withdraw_stake",
+      "tag": "0x53e1d54e",
+      "target": "master"
+    },
+    {
+      "name": "mdfft_vault_release",
+      "tag": "0x0e1a381f",
+      "target": "vault"
+    },
+    {
+      "name": "mdfft_payout_credit",
+      "tag": "0x07002e25",
+      "target": "recipient wallet"
+    },
+    {
+      "name": "mdfft_payout_ack",
+      "tag": "0x6b948f88",
+      "target": "master"
+    }
+  ],
+  "data_tags": [
+    {
+      "name": "mdfft_schema",
+      "tag": "0x0b8fee2b"
+    },
+    {
+      "name": "mdfft_configuration",
+      "tag": "0x6ba6edeb"
+    }
+  ]
+}

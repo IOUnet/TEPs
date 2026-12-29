@@ -1,0 +1,48 @@
+// MDFFT v1 working-draft wire and getter-record schema.
+// TON built-ins: uintN, intN, Bool, Cell, Maybe, MsgAddress, MsgAddressInt.
+// All explicit tags are provisional; see the proposal for derivation.
+
+mdfft_schema#0b8fee2b key:uint256 value_type:uint8 decimals:int8
+    unit:uint256 definition_hash:uint256 = MdfftSchema;
+mdfft_quality_node$_ attribute_id:uint256 value:uint256
+    next:(Maybe ^MdfftQualityNode) = MdfftQualityNode;
+mdfft_configuration#6ba6edeb count:uint8
+    head:^MdfftQualityNode = MdfftConfiguration;
+mdfft_verification$_ verifier:MsgAddressInt proof:^Cell = MdfftVerification;
+mdfft_feedback_data$_ configuration_hash:uint256 context_id:uint256
+    evidence_hash:uint256 previous_id:uint64 deadline:uint64
+    verification:(Maybe ^MdfftVerification) = MdfftFeedbackData;
+mdfft_assessment_record$_ author:MsgAddressInt recorded_at:uint64
+    receipt_key:uint256 data:^MdfftFeedbackData = MdfftAssessmentRecord;
+mdfft_stake_terms$_ resolver:MsgAddressInt beneficiary:MsgAddressInt
+    resolve_after:uint64 resolve_by:uint64 terms_hash:uint256
+    kind:uint8 against:Bool = MdfftStakeTerms;
+mdfft_action$_ kind:uint8 amount:uint120 assessment_id:uint64
+    terms:(Maybe ^MdfftStakeTerms) = MdfftAction;
+mdfft_stake_state$_ status:uint8 outcome:uint8 payout:MsgAddress
+    evidence_hash:uint256 decided_at:uint64 paid_at:uint64 = MdfftStakeState;
+mdfft_stake_record$_ staker:MsgAddressInt query_id:uint64 opened_at:uint64
+    active_at:uint64 action:^MdfftAction state:^MdfftStakeState = MdfftStakeRecord;
+mdfft_burn_record$_ author:MsgAddressInt query_id:uint64
+    assessment_id:uint64 amount:uint120 recorded_at:uint64 = MdfftBurnRecord;
+
+mdfft_register_attribute#5190988e query_id:uint64 schema:^MdfftSchema = InternalMsgBody;
+mdfft_register_configuration#4d28eaaa query_id:uint64 configuration:^MdfftConfiguration = InternalMsgBody;
+mdfft_submit_feedback#33430a39 query_id:uint64 data:^MdfftFeedbackData = InternalMsgBody;
+mdfft_verify_feedback#37716a0d query_id:uint64 author:MsgAddressInt request_hash:uint256 data:^MdfftFeedbackData = InternalMsgBody;
+mdfft_verification_result#0dd6d0b8 query_id:uint64 author:MsgAddressInt request_hash:uint256 receipt_key:uint256 = InternalMsgBody;
+mdfft_retry_feedback#77f9b5d0 query_id:uint64 author:MsgAddressInt = InternalMsgBody;
+mdfft_expire_feedback#70c7b068 query_id:uint64 author:MsgAddressInt = InternalMsgBody;
+mdfft_wallet_debit#3ea055bc query_id:uint64 action:^MdfftAction = InternalMsgBody;
+mdfft_retry_debit#613896d7 query_id:uint64 = InternalMsgBody;
+mdfft_commit_debit#4cdec20b query_id:uint64 owner:MsgAddressInt action:^MdfftAction = InternalMsgBody;
+mdfft_debit_result#4b3446b6 query_id:uint64 request_hash:uint256 status:uint8 record_id:uint64 = InternalMsgBody;
+mdfft_vault_credit#1b803664 stake_id:uint64 amount:uint120 = InternalMsgBody;
+mdfft_vault_ack#7fb6857d stake_id:uint64 amount:uint120 = InternalMsgBody;
+mdfft_retry_funding#094932f1 stake_id:uint64 = InternalMsgBody;
+mdfft_resolve_stake#3090afd9 stake_id:uint64 outcome:uint8 evidence_hash:uint256 = InternalMsgBody;
+mdfft_expire_stake#2b4fd0b1 stake_id:uint64 = InternalMsgBody;
+mdfft_withdraw_stake#53e1d54e stake_id:uint64 = InternalMsgBody;
+mdfft_vault_release#0e1a381f stake_id:uint64 recipient:MsgAddressInt amount:uint120 = InternalMsgBody;
+mdfft_payout_credit#07002e25 stake_id:uint64 recipient:MsgAddressInt amount:uint120 = InternalMsgBody;
+mdfft_payout_ack#6b948f88 stake_id:uint64 amount:uint120 = InternalMsgBody;
